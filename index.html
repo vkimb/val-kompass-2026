@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Избирательный компас 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME SCREEN -->
+<div id="screen-welcome" class="screen active">
+  <div class="flag-stripe blue"></div>
+  <div class="flag-stripe yellow"></div>
+  <div class="welcome-content">
+    <div class="logo">
+      <span class="logo-icon">🗳</span>
+      <h1>Избирательный<br>компас <span class="year">2026</span></h1>
+    </div>
+    <p class="subtitle">Найдите свою партию перед выборами<br>в Швеции <strong>13 сентября 2026</strong></p>
+    <div class="info-box">
+      <p>Ответьте на <strong>20 вопросов</strong> о важных политических темах и получите персональную рекомендацию для всех трёх уровней голосования:</p>
+      <ul>
+        <li>🏛 <strong>Риксдаг</strong> — национальный парламент</li>
+        <li>🏥 <strong>Регион</strong> — здравоохранение и транспорт</li>
+        <li>🏙 <strong>Коммуна</strong> — школа, жильё и соцзащита</li>
+      </ul>
+    </div>
+    <p class="disclaimer">Вопросы охватывают ключевые политические разногласия на выборах 2026 года.</p>
+    <button class="btn-primary" onclick="App.start()">Начать компас →</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="progress-text">
+      Вопрос <span id="q-current">1</span> из <span id="q-total">20</span>
+    </div>
+  </div>
+
+  <div class="quiz-body">
+    <div class="category-badge" id="q-category"></div>
+    <div class="level-badge" id="q-level"></div>
+    <h2 class="question-text" id="q-text"></h2>
+
+    <div class="answers" id="answers-container">
+      <button class="answer-btn" data-value="2" onclick="App.answer(2)">
+        <span class="answer-dot"></span>
+        <span>Полностью согласен</span>
+      </button>
+      <button class="answer-btn" data-value="1" onclick="App.answer(1)">
+        <span class="answer-dot"></span>
+        <span>Скорее согласен</span>
+      </button>
+      <button class="answer-btn" data-value="0" onclick="App.answer(0)">
+        <span class="answer-dot"></span>
+        <span>Нейтрально / Не знаю</span>
+      </button>
+      <button class="answer-btn" data-value="-1" onclick="App.answer(-1)">
+        <span class="answer-dot"></span>
+        <span>Скорее не согласен</span>
+      </button>
+      <button class="answer-btn" data-value="-2" onclick="App.answer(-2)">
+        <span class="answer-dot"></span>
+        <span>Абсолютно не согласен</span>
+      </button>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-secondary" id="btn-prev" onclick="App.prev()" disabled>← Назад</button>
+      <button class="btn-ghost" onclick="App.skip()">Пропустить</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="screen-results" class="screen">
+  <div class="results-header">
+    <h1>Ваши результаты</h1>
+    <p>На основе ваших ответов — наиболее близкие вам партии</p>
+  </div>
+
+  <div class="level-tabs">
+    <button class="tab active" onclick="App.showTab('riksdag')">🏛 Риксдаг</button>
+    <button class="tab" onclick="App.showTab('region')">🏥 Регион</button>
+    <button class="tab" onclick="App.showTab('kommun')">🏙 Коммуна</button>
+  </div>
+
+  <div id="tab-riksdag" class="tab-content active">
+    <div class="tab-desc">
+      <strong>Выборы в риксдаг</strong> определяют политику всей страны — миграция, налоги, оборона, климат и социальная сфера на национальном уровне.
+    </div>
+    <div id="results-riksdag" class="results-list"></div>
+  </div>
+  <div id="tab-region" class="tab-content">
+    <div class="tab-desc">
+      <strong>Региональные выборы</strong> определяют работу здравоохранения, зубоврачебной помощи и общественного транспорта в вашем регионе.
+    </div>
+    <div id="results-region" class="results-list"></div>
+  </div>
+  <div id="tab-kommun" class="tab-content">
+    <div class="tab-desc">
+      <strong>Муниципальные выборы</strong> влияют на школы, детские сады, уход за пожилыми и жилищное строительство в вашей коммуне.
+    </div>
+    <div id="results-kommun" class="results-list"></div>
+  </div>
+
+  <div class="results-footer">
+    <button class="btn-secondary" onclick="App.restart()">↺ Пройти заново</button>
+    <p class="footer-note">Избирательный компас 2026 — образовательный инструмент. Результаты носят ориентировочный характер и основаны на официальных предвыборных платформах партий.</p>
+  </div>
+</div>
+
+<script src="quiz.js"></script>
+</body>
+</html>
